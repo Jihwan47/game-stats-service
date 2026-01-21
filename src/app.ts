@@ -30,35 +30,47 @@ app.get("/api/v1/health", (req, res) => {
     res.json(healthData);
 });
 
+// retreive all players
 app.get("/api/v1/players", (req,res) => {
     res.send(retrieveAllPlayer());
 });
 
+// retrieve player by id
 app.get("/api/v1/players/:id", (req,res) => {
+    // param id
     const id = Number(req.params.id);
 
+    // saved retrieved player in the const
     const player = retrievePlayerById(id);
 
+    // check if player exists, if not 404 not founjd
     if(!player){
         res.status(404).send("Player is not found.");
         return;
     }
 
+    // Otherwise, response send the player's information
     res.send(player);
 });
 
+// retrieve rating of players
 app.get("/api/v1/players/:id/rating",(req,res) => {
+    // param id
     const id = Number(req.params.id);
 
+    // saved retrieved player in the const
     const player = retrievePlayerById(id);
 
+    // check if player exists or not
     if(!player){
         res.status(404).send("Player is not found.");
         return;
     }
 
+    // if exsits, calculate
     const rating = performanceRatingFormula(player);
 
+    // response send the player's information
     res.send(rating);
 });
 

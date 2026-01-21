@@ -23,7 +23,8 @@ export function retrievePlayerById(id: number): Player | undefined{
     return player;
 };
 
-export function retrieveAllPlayer():Player[]{
+// return array object which has all the players information
+export function retrieveAllPlayer(): Player[]{
     return players;
 };
 
@@ -43,6 +44,6 @@ export function performanceRatingFormula(player: Player): any{
         rating = (player.wins / totalGames) * 100 + (player.totalScore / totalGames);
     }
 
-    // return up to 2 decimal
+    // return up to 2 decimals
     return rating.toFixed(2);
 };
